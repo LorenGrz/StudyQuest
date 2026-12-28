@@ -54,8 +54,9 @@ Realtime: one gateway `src/gateways/matchmaking/matchmaking.gateway.ts` (matchma
 ## Branches & deploy
 
 - `dev` = default branch; every push to `frontend/**` redeploys the frontend. `master` = stable mirror, merged `--no-ff` from `dev`. Feature branches: `feature/…`, `fix/…`, `docs/…`, merged `--no-ff`.
-- **Frontend:** GitHub Actions `.github/workflows/deploy-frontend.yml` → `gh-pages` → `https://lorengrz.github.io/StudyQuest/`. `VITE_API_URL` is set in that workflow; the CSP in `frontend/index.html` must list the API origin (`connect-src`, `media-src`) or the browser blocks it.
-- **Backend (AWS, us-east-1, account 493735739644):**
+- **Frontend:** GitHub Actions `.github/workflows/deploy-frontend.yml` → `gh-pages` → `https://lorengrz.github.io/StudyQuest/`. It builds with `VITE_MAINTENANCE=true`, so the whole app is replaced by `pages/MaintenancePage.tsx`. When a backend is back, set `VITE_API_URL` in that workflow and remove the flag; the CSP in `frontend/index.html` must list the API origin (`connect-src`, `media-src`) or the browser blocks it.
+- **Backend: none since 2026-12-28.** Everything in AWS was deleted (Lightsail, S3, DynamoDB, IAM) and it will be rebuilt on Google Cloud. Never point a build at the old `54.156.9.166` / sslip.io host: the IP was released and may belong to someone else. A tested DB dump and the prod `.env` are kept outside the repo, on Loren's machine.
+- **Previous backend (AWS, deleted; kept as reference for the rebuild):**
   - Lightsail instance `studyquest` (Ubuntu 24.04, 2 GB, static IP `54.156.9.166`, auto-snapshots 06:00 UTC) running `deploy/lightsail/docker-compose.prod.yml` from `/opt/studyquest`. API: `https://api-54-156-9-166.sslip.io` (Caddy + Let's Encrypt).
   - Deploy = `ssh -i ~/.ssh/studyquest-lightsail.pem ubuntu@54.156.9.166 /opt/studyquest/deploy/lightsail/deploy.sh` (pull `dev`, rebuild, migrations, `careers:sync`). Not automatic on push. Bash runs the pre-pull copy of `deploy.sh`, so a step added in the same deploy only runs from the next one.
   - Secrets only in `/opt/studyquest/deploy/lightsail/.env` (chmod 600). App IAM user `studyquest-app` + managed policy `studyquest-app-least-privilege` (Bedrock via the 3 `us.*` profiles, S3 object ops on the 3 prefixes + write-only `backups/`, Dynamo item ops on one table).

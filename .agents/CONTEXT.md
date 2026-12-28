@@ -19,4 +19,6 @@ See AGENTS.md for detected commands.
 - Owner: LorenGrz
 - Base branch: `dev`. Base branch is `dev`; `dev` is separate. See "Workflow contract" in AGENTS.md for the full picture and what's actually enforced.
 
-Last validated: 2026-10-10
+- Production: maintenance page only, no backend since 2026-12-28 (see "Branches & deploy" in CLAUDE.md).
+
+Last validated: 2026-12-28
