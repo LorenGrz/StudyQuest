@@ -33,8 +33,9 @@ jobs:
       - name: Build
         working-directory: frontend
         env:
-          # Backend on AWS Lightsail (Caddy + Let's Encrypt via sslip.io)
-          VITE_API_URL: https://api-54-156-9-166.sslip.io
+          # No backend since 2026-12-28 (AWS deleted). When it is back: set VITE_API_URL,
+          # list its origin in the CSP of frontend/index.html and remove this flag.
+          VITE_MAINTENANCE: 'true'
         run: pnpm build
 
       - name: SPA routing
